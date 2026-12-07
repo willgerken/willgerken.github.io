@@ -267,14 +267,6 @@
             transition: border-color 0.2s;
         }
         .impact-card:hover { border-color: var(--highlight); }
-        .impact-icon {
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--highlight);
-            margin-bottom: 0.75rem;
-        }
         .impact-card h3 {
             font-family: var(--font-display);
             font-size: 1.2rem;
@@ -555,20 +547,6 @@
             .timeline { grid-template-columns: 1fr 1fr; }
             footer { flex-direction: column; text-align: center; }
         }
-
-        /* ─── SCROLL ANIMATIONS ─── */
-        .fade-in {
-            opacity: 1;
-        }
-        .fade-in.animate {
-            opacity: 0;
-            transform: translateY(16px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        .fade-in.animate.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
     </style>
 </head>
 <body>
@@ -651,29 +629,25 @@
 </div>
 
 <!-- POLICY IMPACT -->
-<section id="impact" class="fade-in">
+<section id="impact">
     <div class="section-header">
         <h2>Regulatory Impact</h2>
         <span class="line"></span>
     </div>
     <div class="impact-grid">
         <div class="impact-card">
-            <div class="impact-icon">SEC Rulemaking</div>
             <h3>Cited in Regulation Best Interest</h3>
             <p>Research on financial advisor misconduct was cited by SEC Commissioner Robert Jackson in his public statement on the Final Rules governing Regulation Best Interest (Reg BI), which requires financial professionals to act in their clients' best interest.</p>
         </div>
         <div class="impact-card">
-            <div class="impact-icon">SEC Engagement</div>
             <h3>Presented to SEC Division of Economic and Risk Analysis</h3>
             <p>Findings on how fraud spreads through career networks were presented directly to the SEC's research division, informing the Commission's approach to identifying high-risk advisors and monitoring misconduct patterns.</p>
         </div>
         <div class="impact-card">
-            <div class="impact-icon">Open Data</div>
             <h3>Public Misconduct Database</h3>
-            <p>Constructed and publicly released a comprehensive database of investment manager fraud using FOIA requests, enabling researchers, regulators, and investors to study misconduct patterns. Available at the <a href="https://doi.org/10.13023/nsjd-rk62" style="color: var(--accent);">UK data repository</a>.</p>
+            <p>Constructed and publicly released a database of investment manager fraud using FOIA requests, enabling researchers, regulators, and investors to study misconduct patterns. Available at the <a href="https://doi.org/10.13023/nsjd-rk62" style="color: var(--accent);">UK data repository</a>.</p>
         </div>
         <div class="impact-card">
-            <div class="impact-icon">Press Coverage</div>
             <h3>Watching the Watchdogs in the Press</h3>
             <p>Smartphone geolocation research tracking SEC interactions with firms was covered by the Financial Times, Bloomberg's Money Stuff, Fast Company, and ProMarket.</p>
         </div>
@@ -681,7 +655,7 @@
 </section>
 
 <!-- WORKING PAPERS -->
-<section id="research" class="fade-in">
+<section id="research">
     <div class="section-header">
         <h2>Working Papers</h2>
         <span class="line"></span>
@@ -743,7 +717,7 @@
 </section>
 
 <!-- PUBLICATIONS -->
-<section id="publications" class="fade-in">
+<section id="publications">
     <div class="section-header">
         <h2>Publications</h2>
         <span class="line"></span>
@@ -887,7 +861,7 @@
 </section>
 
 <!-- CFP PROGRAM -->
-<section id="cfp" class="fade-in">
+<section id="cfp">
     <div class="section-header">
         <h2>Certificate in Financial Planning</h2>
         <span class="line"></span>
@@ -897,10 +871,10 @@
             <h3>Training the next generation of ethical financial advisors</h3>
             <p>As Director of the Certificate in Financial Planning at UK's Gatton College, I lead a CFP Board-registered program that prepares students to sit for the CFP® exam and enter the profession with both technical competence and ethical grounding.</p>
             <p>The program works with firms such as Fidelity, Merrill Lynch, and MCF Advisors on shadow days, projects, and hiring, and integrates the lessons of my misconduct research directly into the curriculum.</p>
-            <p><strong>Registration is open.</strong> Students can start this spring with FIN 350 and FIN 357 and finish by May 2028.</p>
+            <p><strong>Registration for spring 2027 is open.</strong> Students can start then with FIN 350 and FIN 357 and finish by May 2028.</p>
             <a href="https://gatton.uky.edu/certificate-financial-planning" class="cfp-link" target="_blank" rel="noopener">Learn more about the program →</a><br>
             <a href="/roadmaps/" class="cfp-link">Career roadmaps: which courses, and when →</a><br>
-            <a href="/cfp.pdf" class="cfp-link" target="_blank" rel="noopener">Class visit slides: start this spring →</a>
+            <a href="/cfp.pdf" class="cfp-link" target="_blank" rel="noopener">Class visit slides: start in spring 2027 →</a>
         </div>
         <div>
             <div class="cfp-stat">
@@ -915,7 +889,7 @@
 </section>
 
 <!-- MEDIA -->
-<section id="media" class="fade-in">
+<section id="media">
     <div class="section-header">
         <h2>Selected Media</h2>
         <span class="line"></span>
@@ -969,7 +943,7 @@
 </section>
 
 <!-- BACKGROUND -->
-<section id="background" class="fade-in">
+<section id="background">
     <div class="section-header">
         <h2>Background</h2>
         <span class="line"></span>
@@ -1108,19 +1082,6 @@ function toggleAbstract(btn) {
     btn.classList.toggle('open');
     abstract.classList.toggle('open');
 }
-
-// Scroll fade-in (progressive enhancement)
-document.querySelectorAll('.fade-in').forEach(el => {
-    el.classList.add('animate');
-});
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, { threshold: 0.1 });
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 </script>
 
 </body>
